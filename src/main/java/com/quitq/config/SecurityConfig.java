@@ -39,7 +39,8 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/api/seller/add").permitAll()
 
                         // Admin Creation (one-time)
-                        .requestMatchers(HttpMethod.POST, "/api/admin/create-admin").permitAll()
+                        .requestMatchers(HttpMethod.POST,
+                                "/api/admin/create-admin").hasAuthority("ADMIN")
 
                         // Public Product browsing
                         .requestMatchers(HttpMethod.GET, "/api/product/all").permitAll()

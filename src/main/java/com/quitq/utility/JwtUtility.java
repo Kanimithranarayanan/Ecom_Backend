@@ -3,6 +3,7 @@ package com.quitq.utility;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import javax.crypto.SecretKey;
@@ -15,14 +16,14 @@ import java.util.function.Function;
 @Component
 public class JwtUtility {
 
-    private static final String SECRET_KEY =
-            "hsdjfghsdjfh348534857348jsdhjsdhfjsdgh8478457hdgjfh478";
+    @Value("${jwt.secret}")
+    private String secret;
 
-    private final SecretKey secretKey =
-            Keys.hmacShaKeyFor(
-                    SECRET_KEY.getBytes(StandardCharsets.UTF_8)
-            );
-
+    private SecretKey getSecretKey() {
+        return Keys.hmacShaKeyFor(
+                secret.getBytes(StandardCharsets.UTF_8)
+        );
+    }
     public String generateToken(String username) {
         Map<String, Object> claims = new HashMap<>();
         return createToken(claims, username);
